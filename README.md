@@ -5,6 +5,8 @@ Jaine.OpenSlideNET provides .NET bindings for [OpenSlide](https://openslide.org/
 - Source repository for the Jaine packages [doeasier/OpenSlideNET](https://github.com/doeasier/OpenSlideNET)
 - Original project by YiGolden [yigolden/OpenSlideNET](https://github.com/yigolden/OpenSlideNET)
 
+The [Jaine.OpenSlideNET.Interop](https://www.nuget.org/packages/Jaine.OpenSlideNET.Interop) package provides low-level P/Invoke bindings for Windows, Linux, and macOS. It requires a separate installation of native OpenSlide.
+
 # Requirements
 The following package are needed if you want to only use this library.
 * [OpenSlide](http://openslide.org/download/) >= 3.4.0

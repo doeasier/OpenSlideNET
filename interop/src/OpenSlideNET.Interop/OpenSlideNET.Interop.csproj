@@ -1,26 +1,19 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project Sdk="MSBuild.Sdk.Extras">
+<Project Sdk="MSBuild.Sdk.Extras/3.0.44">
 
   <PropertyGroup>
-    <PackageId>OpenSlideNET.Interop</PackageId>
-    <Title>OpenSlideNET.Interop</Title>
-    <Version>$(InteropPackageVersion)</Version>
-    <Description>Cross-platform interop helper for OpenSlideNET package.</Description>
-    <TargetFrameworks>net46;netstandard2.0;netstandard2.1</TargetFrameworks>
+    <PackageId>Jaine.OpenSlideNET.Interop</PackageId>
+    <Title>Jaine.OpenSlideNET.Interop</Title>
+    <Description>Cross-platform P/Invoke bindings for the native OpenSlide library. Source repository at $(PackageProjectUrl). Based on YiGolden's original OpenSlideNET project (https://github.com/yigolden/OpenSlideNET).</Description>
     <RuntimeIdentifiers>win;linux;osx</RuntimeIdentifiers>
-    <ExtrasBuildEachRuntimeIdentifier Condition="'$(TargetFramework)' != 'net46'">true</ExtrasBuildEachRuntimeIdentifier>
-    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <ExtrasBuildEachRuntimeIdentifier>true</ExtrasBuildEachRuntimeIdentifier>
 
     <NoWarn>$(NoWarn);NU5131</NoWarn>
     <AllowedOutputExtensionsInPackageBuildOutputFolder>$(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb</AllowedOutputExtensionsInPackageBuildOutputFolder>
   </PropertyGroup>
 
-  <ItemGroup Condition="'$(TargetFramework)' != 'netstandard2.1'">
-    <PackageReference Include="System.Memory" Version="$(SystemMemoryPackageVersion)" />
-  </ItemGroup>
-  
   <ItemGroup>
-   <ReferenceAssemblyProjectReference Include="..\..\ref\OpenSlideNET.Interop\OpenSlideNET.Interop.csproj" />
+    <ReferenceAssemblyProjectReference Include="..\..\ref\OpenSlideNET.Interop\OpenSlideNET.Interop.csproj" />
   </ItemGroup>
 
 </Project>
