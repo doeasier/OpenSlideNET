@@ -217,7 +217,17 @@ namespace OpenSlideNET
         /// </summary>
         public void Dispose()
         {
-            if (_disposeImage && !(_image is null))
+            Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
+        /// <summary>
+        /// Releases the owned slide image during disposal.
+        /// </summary>
+        /// <param name="disposing">Whether disposal was requested explicitly.</param>
+        protected virtual void Dispose(bool disposing)
+        {
+            if (disposing && _disposeImage && !(_image is null))
             {
                 _image.Dispose();
                 _image = null;

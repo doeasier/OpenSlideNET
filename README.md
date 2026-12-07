@@ -1,5 +1,9 @@
-# OpenSlideNET
-.NET bindings for OpenSlide (http://openslide.org/).
+# Jaine.OpenSlideNET
+
+Jaine.OpenSlideNET provides .NET bindings for [OpenSlide](https://openslide.org/). The project is distributed under the MIT license.
+
+- Source repository for the Jaine packages [doeasier/OpenSlideNET](https://github.com/doeasier/OpenSlideNET)
+- Original project by YiGolden [yigolden/OpenSlideNET](https://github.com/yigolden/OpenSlideNET)
 
 # Requirements
 The following package are needed if you want to only use this library.
@@ -15,7 +19,7 @@ To use it on Linux, follow the instruction on the OpenSlide website to install o
 
 # How to Use
 
-To use this library in your project, install [OpenSlideNET](https://www.nuget.org/packages/OpenSlideNET) ( and optionally [OpenSlideNET.ImageExtensions](https://www.nuget.org/packages/OpenSlideNET.ImageExtensions) ) from nuget.org. Add the following using statement to your source file.
+Install [Jaine.OpenSlideNET](https://www.nuget.org/packages/Jaine.OpenSlideNET) for the core bindings or [Jaine.OpenSlideNET.ImageExtensions](https://www.nuget.org/packages/Jaine.OpenSlideNET.ImageExtensions) for image encoding and Deep Zoom. The image extensions package brings in the core package as a dependency. Add the following using statement to your source file.
 ```csharp
 using OpenSlideNET;
 ```

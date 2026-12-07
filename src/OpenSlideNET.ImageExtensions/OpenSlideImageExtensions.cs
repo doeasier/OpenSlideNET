@@ -38,8 +38,17 @@ namespace OpenSlideNET
             {
                 throw new ArgumentOutOfRangeException(nameof(height));
             }
-            _buffer = ArrayPool<byte>.Shared.Rent(width * height * 4);
-            _image = Image.WrapMemory(_buffer.AsMemory().Cast<byte, Bgra32>().Slice(0, width * height), width, height);
+            int byteCount = checked(width * height * 4);
+            _buffer = ArrayPool<byte>.Shared.Rent(byteCount);
+            try
+            {
+                _image = Image.WrapMemory<Bgra32>(_buffer.AsMemory(0, byteCount), width, height);
+            }
+            catch
+            {
+                ArrayPool<byte>.Shared.Return(_buffer);
+                throw;
+            }
         }
 
         public ref byte GetPinnableReference()
@@ -51,8 +60,8 @@ namespace OpenSlideNET
 
         public void Dispose()
         {
-            ArrayPool<byte>.Shared.Return(_buffer);
             _image.Dispose();
+            ArrayPool<byte>.Shared.Return(_buffer);
         }
     }
 }

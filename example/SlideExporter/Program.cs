@@ -1,77 +1,53 @@
-﻿using System;
+using System;
 using System.CommandLine;
-using System.CommandLine.Builder;
-using System.CommandLine.Invocation;
-using System.CommandLine.Parsing;
 using System.IO;
 
 namespace SlideExporter
 {
     class Program
     {
-        static void Main(string[] args)
+        static int Main(string[] args)
         {
-            var builder = new CommandLineBuilder();
-
-            SetupCommand(builder.Command);
-
-            builder.UseVersionOption();
-
-            builder.UseHelp();
-            builder.UseSuggestDirective();
-            builder.RegisterWithDotnetSuggest();
-            builder.UseParseErrorReporting();
-            builder.UseExceptionHandler();
-
-            Parser parser = builder.Build();
-            parser.Invoke(args);
-        }
-
-        static void SetupCommand(Command command)
-        {
-            command.Description = "Export whole slide image to other formats.";
-
-            command.AddOption(Output());
-            command.AddOption(Format());
-            command.AddOption(TileSize());
-            command.AddOption(Overlap());
-
-            command.AddArgument(new Argument<FileInfo>()
+            var source = new Argument<FileInfo>("source")
             {
-                Name = "source",
                 Description = "The whole slide image file.",
                 Arity = ArgumentArity.ExactlyOne
-            }.ExistingOnly());
+            }.AcceptExistingOnly();
+            var output = new Option<FileInfo>("--output", "--out", "-o")
+            {
+                Description = "Output location.",
+                Arity = ArgumentArity.ExactlyOne
+            };
+            var format = new Option<string>("--format")
+            {
+                Description = "Format. (DeepZoom)",
+                Arity = ArgumentArity.ExactlyOne
+            };
+            var tileSize = new Option<int>("--tile-size")
+            {
+                Description = "Tile size.",
+                DefaultValueFactory = _ => 256,
+                Arity = ArgumentArity.ZeroOrOne
+            };
+            var overlap = new Option<int>("--overlap")
+            {
+                Description = "Overlap.",
+                DefaultValueFactory = _ => 0,
+                Arity = ArgumentArity.ZeroOrOne
+            };
 
-            command.Handler = CommandHandler.Create<FileInfo, FileInfo, string, int, int>(Run);
+            var command = new RootCommand("Export whole slide image to other formats.")
+            {
+                source, output, format, tileSize, overlap
+            };
+            command.SetAction(result => Run(
+                result.GetValue(source),
+                result.GetValue(output),
+                result.GetValue(format),
+                result.GetValue(tileSize),
+                result.GetValue(overlap)));
 
-            static Option Output() =>
-                new Option(new[] { "--output", "--out", "-o" }, "Output location.")
-                {
-                    Name = "output",
-                    Argument = new Argument<FileInfo>() { Arity = ArgumentArity.ExactlyOne }
-                };
-
-            static Option Format() =>
-                new Option("--format", "Format. (DeepZoom)")
-                {
-                    Name = "format",
-                    Argument = new Argument<string>() { Arity = ArgumentArity.ExactlyOne }
-                };
-
-            static Option TileSize() =>
-                new Option("--tile-size", "Tile size.")
-                {
-                    Name = "tileSize",
-                    Argument = new Argument<int>(_ => 256) { Arity = ArgumentArity.ZeroOrOne }
-                };
-
-            static Option Overlap() =>
-                new Option("--overlap", "Overlap.")
-                {
-                    Name = "overlap",
-                    Argument = new Argument<int>(_ => 0) { Arity = ArgumentArity.ZeroOrOne }
-                };
+            return command.Parse(args).Invoke();
         }
 
         private static void Run(FileInfo source, FileInfo output, string format, int tileSize, int overlap)

@@ -1,19 +1,20 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageId>OpenSlideNET.ImageExtensions</PackageId>
-    <Title>OpenSlideNET.ImageExtensions</Title>
-    <TargetFrameworks>netstandard2.0</TargetFrameworks>
-    <Description>.NET bindings for OpenSlide with Deep Zoom support.</Description>
+    <PackageId>Jaine.OpenSlideNET.ImageExtensions</PackageId>
+    <Title>Jaine.OpenSlideNET.ImageExtensions</Title>
+    <Description>Image extensions and Deep Zoom support for OpenSlideNET. Source repository at $(PackageProjectUrl). Based on YiGolden's original OpenSlideNET project (https://github.com/yigolden/OpenSlideNET).</Description>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="PooledGrowableBufferHelper" Version="$(PooledGrowableBufferHelperPackageVersion)" />
     <PackageReference Include="SixLabors.ImageSharp" Version="$(SixLaborsImageSharpPackageVersion)" />
-    <PackageReference Include="System.Buffers" Version="$(SystemBuffersPackageVersion)" />
-    <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="$(SystemRuntimeCompilerServicesUnsafePackageVersion)" />
   </ItemGroup>
-  
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Buffers" Version="$(SystemBuffersPackageVersion)" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\OpenSlideNET\OpenSlideNET.csproj" />
   </ItemGroup>

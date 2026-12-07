@@ -1,23 +1,22 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageId>OpenSlideNET</PackageId>
-    <Title>OpenSlideNET</Title>
-    <TargetFrameworks>net46;netstandard2.0;netstandard2.1;netcoreapp3.0</TargetFrameworks>
-    <Description>.NET bindings for OpenSlide.</Description>
+    <PackageId>Jaine.OpenSlideNET</PackageId>
+    <Title>Jaine.OpenSlideNET</Title>
+    <Description>.NET bindings for OpenSlide. Source repository at $(PackageProjectUrl). Based on YiGolden's original OpenSlideNET project (https://github.com/yigolden/OpenSlideNET).</Description>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
-  <PropertyGroup Condition="'$(TargetFramework)' != 'netcoreapp3.0' AND '$(TargetFramework)' != 'netstandard2.1'">
+  <PropertyGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
     <DefineConstants>$(DefineConstants);NO_NULLABLE_REFERENCE</DefineConstants>
   </PropertyGroup>
 
-  <ItemGroup Condition=" '$(TargetFramework)' == 'net46' ">
-    <PackageReference Include="System.ValueTuple" Version="$(SystemValueTuplePackageVersion)" />
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Memory" Version="$(SystemMemoryPackageVersion)" />
   </ItemGroup>
   
   <ItemGroup>
-    <PackageReference Include="OpenSlideNET.Interop" Version="1.0.0" />
+    <PackageReference Include="OpenSlideNET.Interop" Version="$(InteropPackageVersion)" />
   </ItemGroup>
 
 </Project>

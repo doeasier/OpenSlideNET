@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project>
   <PropertyGroup Label="Package Versions">
-    <SystemBuffersPackageVersion>4.5.1</SystemBuffersPackageVersion>
-    <SystemMemoryPackageVersion>4.5.4</SystemMemoryPackageVersion>
-    <SystemRuntimeCompilerServicesUnsafePackageVersion>4.7.1</SystemRuntimeCompilerServicesUnsafePackageVersion>
-    <SystemValueTuplePackageVersion>4.5.0</SystemValueTuplePackageVersion>
+    <SystemBuffersPackageVersion>4.6.1</SystemBuffersPackageVersion>
+    <SystemMemoryPackageVersion>4.6.3</SystemMemoryPackageVersion>
     
-    <PooledGrowableBufferHelperPackageVersion>1.0.5</PooledGrowableBufferHelperPackageVersion>
-    <SixLaborsImageSharpPackageVersion>1.0.0</SixLaborsImageSharpPackageVersion>
+    <PooledGrowableBufferHelperPackageVersion>1.0.14</PooledGrowableBufferHelperPackageVersion>
+    <SixLaborsImageSharpPackageVersion>2.1.13</SixLaborsImageSharpPackageVersion>
   </PropertyGroup>
 </Project>
