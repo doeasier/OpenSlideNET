@@ -8,11 +8,8 @@
 
   <ItemGroup>
     <PackageReference Include="PooledGrowableBufferHelper" Version="$(PooledGrowableBufferHelperPackageVersion)" />
-    <PackageReference Include="SixLabors.ImageSharp" Version="$(SixLaborsImageSharpPackageVersion)" />
-  </ItemGroup>
-
-  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
-    <PackageReference Include="System.Buffers" Version="$(SystemBuffersPackageVersion)" />
+    <PackageReference Include="SkiaSharp" Version="$(SkiaSharpPackageVersion)" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="$(SkiaSharpPackageVersion)" />
   </ItemGroup>
 
   <ItemGroup>

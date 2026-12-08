@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project>
   <PropertyGroup Label="Package Versions">
-    <SystemBuffersPackageVersion>4.6.1</SystemBuffersPackageVersion>
     <SystemMemoryPackageVersion>4.6.3</SystemMemoryPackageVersion>
     
     <PooledGrowableBufferHelperPackageVersion>1.0.14</PooledGrowableBufferHelperPackageVersion>
-    <SixLaborsImageSharpPackageVersion>2.1.13</SixLaborsImageSharpPackageVersion>
+    <SkiaSharpPackageVersion>4.159.0</SkiaSharpPackageVersion>
   </PropertyGroup>
 </Project>

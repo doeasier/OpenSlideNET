@@ -1,34 +1,42 @@
-﻿using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
+using SkiaSharp;
 using System;
-using System.Buffers;
+using System.IO;
 
 namespace OpenSlideNET
 {
     internal static class OpenSlideImageExtensions
     {
-        public static Bgra32ImageBuffer ReadImageBuffer(this OpenSlideImage image, int level, long x, long y, long w, long h)
+        public static SKBitmap ReadBitmap(this OpenSlideImage image, int level, long x, long y, long width, long height)
         {
-            var buffer = new Bgra32ImageBuffer(checked((int)w), checked((int)h));
-            image.ReadRegion(level, x, y, w, h, ref buffer.GetPinnableReference());
-            return buffer;
+            var bitmap = CreateBitmap(checked((int)width), checked((int)height));
+            try
+            {
+                image.ReadRegion(level, x, y, width, height, bitmap.GetPixels());
+                return bitmap;
+            }
+            catch
+            {
+                bitmap.Dispose();
+                throw;
+            }
         }
 
-        public static Bgra32ImageBuffer ReadAssociatedImageBuffer(this OpenSlideImage image, string name, long w, long h)
+        public static SKBitmap ReadAssociatedBitmap(this OpenSlideImage image, string name, long width, long height)
         {
-            var buffer = new Bgra32ImageBuffer(checked((int)w), checked((int)h));
-            image.ReadAssociatedImage(name, ref buffer.GetPinnableReference());
-            return buffer;
-
+            var bitmap = CreateBitmap(checked((int)width), checked((int)height));
+            try
+            {
+                image.ReadAssociatedImage(name, bitmap.GetPixels());
+                return bitmap;
+            }
+            catch
+            {
+                bitmap.Dispose();
+                throw;
+            }
         }
-    }
 
-    internal readonly struct Bgra32ImageBuffer : IDisposable
-    {
-        private readonly byte[] _buffer;
-        private readonly Image<Bgra32> _image;
-
-        public Bgra32ImageBuffer(int width, int height)
+        private static SKBitmap CreateBitmap(int width, int height)
         {
             if (width <= 0)
             {
@@ -38,30 +46,39 @@ namespace OpenSlideNET
             {
                 throw new ArgumentOutOfRangeException(nameof(height));
             }
-            int byteCount = checked(width * height * 4);
-            _buffer = ArrayPool<byte>.Shared.Rent(byteCount);
-            try
+
+            // OpenSlide writes tightly packed, premultiplied ARGB32 (BGRA on little-endian systems).
+            var info = new SKImageInfo(width, height, SKColorType.Bgra8888, SKAlphaType.Premul);
+            return new SKBitmap(info, checked(width * 4));
+        }
+
+        public static SKBitmap ResizeBitmap(this SKBitmap bitmap, int width, int height)
+        {
+            var info = new SKImageInfo(width, height, bitmap.ColorType, bitmap.AlphaType);
+            return bitmap.Resize(info, new SKSamplingOptions(SKCubicResampler.Mitchell))
+                ?? throw new InvalidOperationException("SkiaSharp could not resize the OpenSlide image.");
+        }
+
+        public static void SaveAsJpeg(this SKBitmap bitmap, Stream stream, int quality)
+        {
+            if (quality < 1 || quality > 100)
             {
-                _image = Image.WrapMemory<Bgra32>(_buffer.AsMemory(0, byteCount), width, height);
+                throw new ArgumentOutOfRangeException(nameof(quality));
             }
-            catch
+            using var pixels = bitmap.PeekPixels();
+            var options = new SKJpegEncoderOptions(quality, SKJpegEncoderDownsample.Downsample420, SKJpegEncoderAlphaOption.BlendOnBlack);
+            if (!pixels.Encode(stream, options))
             {
-                ArrayPool<byte>.Shared.Return(_buffer);
-                throw;
+                throw new InvalidOperationException("SkiaSharp could not encode the OpenSlide image as JPEG.");
             }
         }
 
-        public ref byte GetPinnableReference()
+        public static void SaveAsPng(this SKBitmap bitmap, Stream stream)
         {
-            return ref _buffer[0];
-        }
-
-        public Image<Bgra32> GetImage() => _image;
-
-        public void Dispose()
-        {
-            _image.Dispose();
-            ArrayPool<byte>.Shared.Return(_buffer);
+            if (!bitmap.Encode(stream, SKEncodedImageFormat.Png, 100))
+            {
+                throw new InvalidOperationException("SkiaSharp could not encode the OpenSlide image as PNG.");
+            }
         }
     }
 }

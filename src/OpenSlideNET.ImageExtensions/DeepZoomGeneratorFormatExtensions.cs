@@ -1,8 +1,5 @@
-﻿using PooledGrowableBufferHelper;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Formats.Jpeg;
-using SixLabors.ImageSharp.PixelFormats;
-using SixLabors.ImageSharp.Processing;
+using PooledGrowableBufferHelper;
+using SkiaSharp;
 using System;
 using System.IO;
 using System.Threading;
@@ -13,24 +10,17 @@ namespace OpenSlideNET
 {
     public static class DeepZoomGeneratorFormatExtensions
     {
-        private static int EnsureMinimumSize(int size)
+        private static SKBitmap ReadImage(DeepZoomGenerator src, TileInfo tileInfo)
         {
-            return size < 81920 ? 81920 : size;
-        }
-
-        private static Image<Bgra32> ReadImage(DeepZoomGenerator src, TileInfo tileInfo)
-        {
-            using var buffer = src.Image.ReadImageBuffer(tileInfo.SlideLevel, tileInfo.X, tileInfo.Y, tileInfo.Width, tileInfo.Height);
-            if (tileInfo.Width != tileInfo.TileWidth || tileInfo.Height != tileInfo.TileHeight)
+            var bitmap = src.Image.ReadBitmap(tileInfo.SlideLevel, tileInfo.X, tileInfo.Y, tileInfo.Width, tileInfo.Height);
+            if (tileInfo.Width == tileInfo.TileWidth && tileInfo.Height == tileInfo.TileHeight)
             {
-                return buffer.GetImage().Clone(ctx =>
-                {
-                    ctx.Resize(tileInfo.TileWidth, tileInfo.TileHeight);
-                });
+                return bitmap;
             }
-            else
+
+            using (bitmap)
             {
-                return buffer.GetImage().Clone();
+                return bitmap.ResizeBitmap(tileInfo.TileWidth, tileInfo.TileHeight);
             }
         }
 
@@ -44,7 +34,7 @@ namespace OpenSlideNET
             info = dz.GetTileInfo(level, locationX, locationY);
             using var image = ReadImage(dz, info);
             using var ms = PooledMemoryStreamManager.Shared.GetStream();
-            image.SaveAsJpeg(ms, new JpegEncoder { Quality = quality });
+            image.SaveAsJpeg(ms, quality);
             return ms.ToArray();
         }
 
@@ -58,7 +48,7 @@ namespace OpenSlideNET
             var info = dz.GetTileInfo(level, locationX, locationY);
             using var image = ReadImage(dz, info);
             using var ms = PooledMemoryStreamManager.Shared.GetStream();
-            image.SaveAsJpeg(ms, new JpegEncoder { Quality = quality });
+            image.SaveAsJpeg(ms, quality);
             ms.Seek(0, SeekOrigin.Begin);
             ms.CopyTo(stream);
         }
@@ -72,7 +62,7 @@ namespace OpenSlideNET
 
             var info = dz.GetTileInfo(level, locationX, locationY);
             using var image = ReadImage(dz, info);
-            image.SaveAsJpeg(stream, new JpegEncoder { Quality = quality });
+            image.SaveAsJpeg(stream, quality);
         }
 
         public static async Task GetTileAsJpegToStreamAsync(this DeepZoomGenerator dz, int level, int locationX, int locationY, Stream stream, int quality = 75, CancellationToken cancellationToken = default)
@@ -85,7 +75,7 @@ namespace OpenSlideNET
             var info = dz.GetTileInfo(level, locationX, locationY);
             using var image = ReadImage(dz, info);
             using var ms = PooledMemoryStreamManager.Shared.GetStream();
-            image.SaveAsJpeg(ms, new JpegEncoder { Quality = quality });
+            image.SaveAsJpeg(ms, quality);
             ms.Seek(0, SeekOrigin.Begin);
             await ms.CopyToAsync(stream, 4096, cancellationToken).ConfigureAwait(false);
         }
