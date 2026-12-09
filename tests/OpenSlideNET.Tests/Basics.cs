@@ -24,8 +24,8 @@ namespace OpenSlideNET.Tests
         public void TestLibraryVersion()
         {
             string version = OpenSlideImage.LibraryVersion;
-            Assert.NotNull(version);
-            Assert.NotEqual(string.Empty, version);
+            Assert.True(Version.TryParse(version, out var parsedVersion) && parsedVersion >= new Version(4, 0, 1),
+                $"Expected OpenSlide 4.0.1 or later, got '{version}'.");
         }
 
         [Theory]

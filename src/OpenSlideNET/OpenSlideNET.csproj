@@ -16,7 +16,7 @@
   </ItemGroup>
   
   <ItemGroup>
-    <PackageReference Include="OpenSlideNET.Interop" Version="$(InteropPackageVersion)" />
+    <PackageReference Include="Jaine.OpenSlideNET.Interop" Version="$(InteropPackageVersion)" />
   </ItemGroup>
 
 </Project>

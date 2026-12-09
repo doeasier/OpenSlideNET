@@ -9,15 +9,14 @@ The [Jaine.OpenSlideNET.Interop](https://www.nuget.org/packages/Jaine.OpenSlideN
 
 # Requirements
 The following package are needed if you want to only use this library.
-* [OpenSlide](http://openslide.org/download/) >= 3.4.0
+* [OpenSlide](https://openslide.org/download/) >= 4.0.1
 
 The following applications are needed if you want to build and use this library.
 * [.NET Core SDK](https://www.microsoft.com/net/learn/get-started/windows)
 * [nuget.exe](https://www.nuget.org/downloads)
 
-To use it on Windows, make sure that libopenslide-0.dll and its dependencies are on the [DLL Search Path](https://msdn.microsoft.com/en-us/library/windows/desktop/ms682586(v=vs.85).aspx) (eg. the PATH environment variable).
-
-To use it on Linux, follow the instruction on the OpenSlide website to install openslide package for your Linux distribution.
+On Windows, extract the official OpenSlide Windows x64 binary package and place `libopenslide-1.dll` next to the application or on `PATH`.
+On Linux and macOS, install a build that provides `libopenslide.so.1` or `libopenslide.1.dylib`, respectively, on the system library search path.
 
 # How to Use
 
@@ -74,9 +73,11 @@ using (OpenSlideImage image = OpenSlideImage.Open(fileName))
 
 If you want to build this library yourself, you should install [.NET Core SDK](https://www.microsoft.com/net/learn/get-started/windows), as well as put the directory contating nuget.exe on the PATH environmental variable.
 
-To build this library, run the following command in the project root.
-```
-dotnet build -c Release
+Build Interop first so the rest of the solution can restore it from a local feed. Run these PowerShell commands from the project root.
+```powershell
+$feed = Join-Path (Get-Location) 'artifacts/nuget'
+dotnet build interop/src/OpenSlideNET.Interop/OpenSlideNET.Interop.csproj -c Release "-p:PackageOutputPath=$feed"
+dotnet build OpenSlideNET.sln -c Release --source $feed --source https://api.nuget.org/v3/index.json
 ```
 
 If the build is successful, NuGet packages for OpenSlideNET and OpenSlideNET.ImageExtensions will be dropped in src\OpenSlideNET\bin\Release and src\OpenSlideNET.ImageExtensions\bin\Release. Use the following command to publish these packages to your local NuGet repository. (Replace C:\Data\NugetReops with your local repository path.)

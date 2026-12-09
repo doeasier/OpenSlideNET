@@ -4,7 +4,6 @@
 
   <PropertyGroup>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <PackageVersion>1.2.0</PackageVersion>
     <PackageProjectUrl>https://github.com/doeasier/OpenSlideNET</PackageProjectUrl>
     <RepositoryUrl>https://github.com/doeasier/OpenSlideNET.git</RepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>

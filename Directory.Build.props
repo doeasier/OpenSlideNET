@@ -5,10 +5,10 @@
 
   <PropertyGroup>
     <Product>OpenSlideNET</Product>
-    <Authors>YiGolden</Authors>
-    <Copyright>Copyright (c) 2018-2020 yigolden</Copyright>
-    <Version>1.0.0</Version>
-    <InteropPackageVersion>1.0.0</InteropPackageVersion>
+    <Authors>Jaine</Authors>
+    <Copyright>Copyright (c) 2018-2026 Jaine</Copyright>
+    <Version>1.2.1</Version>
+    <InteropPackageVersion>$(Version)</InteropPackageVersion>
     <OpenSlideTargetFrameworks>netstandard2.0;netstandard2.1;netcoreapp3.1;net6.0;net8.0;net11.0</OpenSlideTargetFrameworks>
     <PackageTags>openslide</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
